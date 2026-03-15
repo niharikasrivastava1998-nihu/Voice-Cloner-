@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Clone Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <div class="max-w-4xl mx-auto p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-blue-500">AI Clone Studio</h1>
+            <p class="text-gray-400 mt-2">Generate high-fidelity voice and video clones</p>
+        </header>
+
+        <div class="flex space-x-4 mb-8 border-b border-gray-700">
+            <button onclick="showTab('voice')" id="btn-voice" class="pb-2 px-4 border-b-2 border-blue-500 text-blue-500 font-semibold">Voice Cloner</button>
+            <button onclick="showTab('video')" id="btn-video" class="pb-2 px-4 border-b-2 border-transparent text-gray-400 hover:text-white">Video Lip-Sync</button>
+        </div>
+
+        <div id="tab-voice" class="space-y-6">
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <label class="block mb-2 font-medium">1. Enter Script</label>
+                <textarea id="voice-script" class="w-full p-3 bg-gray-700 rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" rows="4" placeholder="Type what your clone should say..."></textarea>
+                
+                <label class="block mt-4 mb-2 font-medium">2. Select Clone ID</label>
+                <input type="text" id="voice-id" class="w-full p-2 bg-gray-700 rounded border border-gray-600" placeholder="ElevenLabs Voice ID">
+                
+                <button onclick="generateAudio()" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition">Generate Audio</button>
+            </div>
+            
+            <div id="audio-result" class="hidden bg-gray-800 p-6 rounded-lg text-center">
+                <p class="mb-4">Your Audio is Ready!</p>
+                <audio id="audio-player" controls class="mx-auto mb-4 w-full"></audio>
+                <a id="download-audio" class="text-blue-400 underline" download="clone-voice.mp3">Download MP3</a>
+            </div>
+        </div>
+
+        <div id="tab-video" class="hidden space-y-6">
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <label class="block mb-2 font-medium">1. Upload Portrait Image</label>
+                <input type="file" id="video-image" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-blue-600 file:text-white hover:file:bg-blue-700">
+                
+                <label class="block mt-4 mb-2 font-medium">2. Audio Source (URL or Upload)</label>
+                <input type="text" id="video-audio-url" class="w-full p-2 bg-gray-700 rounded border border-gray-600" placeholder="Paste generated audio URL here">
+                
+                <button onclick="generateVideo()" class="mt-6 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition">Clone Lip-Sync Video</button>
+            </div>
+
+            <div id="video-result" class="hidden bg-gray-800 p-6 rounded-lg text-center">
+                <video id="video-player" controls class="mx-auto rounded-lg max-w-full"></video>
+                <a id="download-video" class="block mt-4 text-green-400 underline" download="cloned-video.mp4">Download Video</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            const vTab = document.getElementById('tab-voice');
+            const vidTab = document.getElementById('tab-video');
+            const vBtn = document.getElementById('btn-voice');
+            const vidBtn = document.getElementById('btn-video');
+
+            if (tab === 'voice') {
+                vTab.classList.remove('hidden');
+                vidTab.classList.add('hidden');
+                vBtn.className = "pb-2 px-4 border-b-2 border-blue-500 text-blue-500 font-semibold";
+                vidBtn.className = "pb-2 px-4 border-b-2 border-transparent text-gray-400";
+            } else {
+                vTab.classList.add('hidden');
+                vidTab.classList.remove('hidden');
+                vidBtn.className = "pb-2 px-4 border-b-2 border-green-500 text-green-500 font-semibold";
+                vBtn.className = "pb-2 px-4 border-b-2 border-transparent text-gray-400";
+            }
+        }
+
+        async function generateAudio() {
+            const script = document.getElementById('voice-script').value;
+            if(!script) return alert("Please enter a script");
+            
+            alert("Integrating with an API (like ElevenLabs) would happen here. For now, I'll simulate a response!");
+            
+            // Logic: fetch('https://api.elevenlabs.io/v1/...', { method: 'POST', body: ... })
+            document.getElementById('audio-result').classList.remove('hidden');
+        }
+
+        async function generateVideo() {
+            alert("Video processing requires a specialized GPU backend (like SadTalker or Wav2Lip). This button would send your image + audio to that server.");
+            document.getElementById('video-result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
